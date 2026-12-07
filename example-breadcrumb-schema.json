@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://ii-analitik.site/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Модули 1С",
+      "item": "https://ii-analitik.site/modules/"
+    }
+  ]
+}

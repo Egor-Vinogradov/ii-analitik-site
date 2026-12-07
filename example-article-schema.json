@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Почему упала прибыль: факторный анализ в 1С",
+  "description": "Как найти причины изменения прибыли по данным 1С: влияние объёма продаж, цен, структуры и себестоимости",
+  "image": "https://ii-analitik.site/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "ИИ-аналитик для 1С"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ИИ-аналитик для 1С",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ii-analitik.site/og-image.png"
+    }
+  },
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ii-analitik.site/pochemu-upala-pribyl/"
+  }
+}

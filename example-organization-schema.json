@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ИИ-аналитик для 1С",
+  "url": "https://ii-analitik.site/",
+  "logo": "https://ii-analitik.site/og-image.png",
+  "description": "Telegram-бот с искусственным интеллектом для финансового анализа и ответов по данным 1С:Бухгалтерии",
+  "email": "info@ii-analitik.site",
+  "telephone": "+375295080210",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "BY",
+    "addressLocality": "Минск"
+  },
+  "sameAs": [
+    "https://t.me/ii_analitik_1c"
+  ],
+  "foundingDate": "2026",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Беларусь"
+  }
+}

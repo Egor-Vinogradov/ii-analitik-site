@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "ИИ-аналитик для 1С",
+  "description": "Telegram-бот для финансового анализа 1С:Бухгалтерии",
+  "image": "https://ii-analitik.site/og-image.png",
+  "brand": {
+    "@type": "Brand",
+    "name": "ИИ-аналитик"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "12",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Иван Петров"
+      },
+      "datePublished": "2026-11-15",
+      "reviewBody": "Отличный инструмент для контроля финансов. Теперь не нужно каждый день спрашивать бухгалтера о деньгах и долгах.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      }
+    }
+  ]
+}
