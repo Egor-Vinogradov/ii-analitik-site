@@ -201,8 +201,9 @@ section[id] { scroll-margin-top: 120px; }
 .tabs a:hover { color: var(--on-ink); }
 .tabs a[aria-current="page"] { background: var(--ink-2); color: var(--on-ink); box-shadow: inset 0 -3px 0 var(--amber); }
 .tabs a.tab-aside { margin-left: 14px; border: 1px solid #5B6B8C; }
-.top-actions { display: flex; align-items: center; gap: 16px; }
-.top-actions .btn { min-height: 42px; padding: 8px 20px; }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.top-actions .btn { min-height: 42px; padding: 8px 18px; white-space: nowrap; }
+.nav .btn.btn-ghost { color: var(--on-ink); }
 .icon-link { display: inline-flex; align-items: center; gap: 8px; color: var(--on-ink-muted); text-decoration: none; font-size: 0.9rem; }
 .icon-link:hover { color: var(--on-ink); }
 .subbar { background: var(--ink-2); border-top: 1px solid #2E3E60; }
@@ -234,7 +235,7 @@ body.has-cookie .to-top { bottom: 160px; }
 .cookie-bar p { margin: 0; flex: 1 1 320px; font-size: 0.95rem; }
 .cookie-bar a { color: var(--amber); text-decoration: underline; }
 .cookie-bar button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 28px; border: 2px solid var(--paper); background: var(--paper); color: var(--ink); }
-@media (max-width: 640px) { .top .wrap { gap: 8px 12px; padding-block: 10px; } .brand { font-size: 1rem; } .tabs { gap: 2px; } .tabs a { padding: 6px 12px; font-size: 0.88rem; } .tabs a.tab-aside { margin-left: 4px; } .top-actions { gap: 10px; margin-left: auto; } .top-actions .btn { min-height: 38px; padding: 6px 16px; } }
+@media (max-width: 640px) { .top .wrap { gap: 8px 12px; padding-block: 10px; } .brand { font-size: 1rem; } .tabs { gap: 2px; } .tabs a { padding: 6px 12px; font-size: 0.88rem; } .tabs a.tab-aside { margin-left: 4px; } .top-actions { gap: 8px; margin-left: auto; } .top-actions .btn { min-height: 38px; padding: 6px 14px; font-size: 0.9rem; } }
 
 /* --- added 2026-11-06: link tiles, lead form, print --- */
 a.link-tile { text-decoration: none; color: var(--ink); }
