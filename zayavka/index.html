@@ -65,7 +65,9 @@
   <section class="wrap section">
     <form class="lead-form" id="lead-form" novalidate>
       <div class="row2"><label><span class="lbl">Имя <i aria-hidden="true">*</i></span><input type="text" name="name" autocomplete="name" maxlength="120" required></label>
-      <label><span class="lbl">Компания</span><input type="text" name="company" autocomplete="organization" maxlength="160"></label></div>
+      <label><span class="lbl">Название компании (справочно)</span><input type="text" name="company" autocomplete="organization" maxlength="160"></label></div>
+      <div class="row2"><label><span class="lbl">УНП (РБ) / ИНН (РФ) <i aria-hidden="true">*</i></span><input type="text" name="tax_id" inputmode="numeric" maxlength="12" pattern="\d{9}|\d{10}|\d{12}" required placeholder="9 цифр (РБ) или 10/12 цифр (РФ)"></label>
+      <label><span class="lbl">Конфигурация 1С <i aria-hidden="true">*</i></span><select name="config_code" required><option value="">— Выберите конфигурацию —</option><option value="bp_by">1С:Бухгалтерия для Беларуси 2.1</option><option value="moyabuh">МояБухгалтерия</option><option value="bp_rf">1С:Бухгалтерия для РФ 3.0</option><option value="unf">1С:УНФ</option><option value="ut11">1С:УТ 11</option><option value="other">Другая / несколько</option></select></label></div>
       <label><span class="lbl">Контакт для связи <i aria-hidden="true">*</i></span><input type="text" name="contact" maxlength="120" required placeholder="Телефон, мессенджер или e-mail"></label>
       <label><span class="lbl">Что вас интересует</span><select name="interest"><option value="pilot">Пилот на моей базе 1С</option><option value="bank">Модуль «Банк» (в разработке)</option><option value="recognition">Распознавание документов (в разработке)</option><option value="partner">Партнёрство (франчайзи, аутсорсер)</option><option value="own-contour">Установка в моём контуре (по запросу)</option><option value="other">Другое</option></select></label>
       <label><span class="lbl">Коротко о задаче</span><textarea name="message" rows="4" maxlength="1000"></textarea></label>

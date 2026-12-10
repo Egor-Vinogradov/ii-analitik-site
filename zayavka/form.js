@@ -30,14 +30,20 @@
     var f = form.elements;
     if (f.website && f.website.value) { say('Спасибо, заявка получена.'); form.reset(); return; } // ловушка для ботов: тихо «успех», ничего не шлём
     var name = f.name.value.trim();
+    var taxId = f.tax_id ? f.tax_id.value.replace(/[\s-]+/g, '') : '';
+    var configCode = f.config_code ? f.config_code.value.trim() : '';
     var contact = f.contact.value.trim();
     if (!name || !contact) { say('Укажите имя и контакт для связи.', true); return; }
+    if (!/^(\d{9}|\d{10}|\d{12})$/.test(taxId)) { say('Укажите корректный УНП (9 цифр) или ИНН (10 или 12 цифр) — по нему идентифицируется компания.', true); return; }
+    if (!configCode) { say('Выберите конфигурацию 1С.', true); return; }
     if (!f.consent.checked) { say('Без отметки согласия заявку отправить нельзя. Можно написать на info@ii-analitik.site.', true); return; }
     if (!ENDPOINT) { say('Приём заявок через форму ещё не подключён. Напишите нам на info@ii-analitik.site.', true); return; }
 
     var payload = {
       name: name,
       company: f.company.value.trim(),
+      tax_id: taxId,
+      config_code: configCode,
       contact: contact,
       interest: f.interest.value,
       message: f.message.value.trim(),
