@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Презентация — ИИ-аналитик для 1С</title>
+<meta name="description" content="Презентация сервиса «ИИ-аналитик для 1С»: ответы руководителю в Telegram по данным 1С:Бухгалтерии для Беларуси 2.1, финансовый анализ, безопасность, личный кабинет и подключение.">
+<link rel="canonical" href="https://ii-analitik.site/presentation/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ИИ-аналитик для 1С">
+<meta property="og:title" content="Презентация — ИИ-аналитик для 1С">
+<meta property="og:description" content="Управленческие цифры и финансовый разбор из 1С в Telegram за секунды. Цифры считает 1С, сервер в Беларуси.">
+<meta property="og:url" content="https://ii-analitik.site/presentation/">
+<meta property="og:image" content="https://ii-analitik.site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css?v=20261210">
+<style>
+.pres-bar {
+  position: sticky; top: 64px; z-index: 15;
+  background: rgba(246, 245, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.pres-bar .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 16px; padding-block: 10px;
+}
+.pres-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pres-nav a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; height: 32px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--ink);
+}
+.pres-nav a:hover { border-color: var(--amber); background: #FFF7EB; color: var(--ink); }
+.pres-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pres-actions .btn { min-height: 38px; padding: 8px 16px; font-size: 0.9rem; }
+
+.deck {
+  max-width: 1120px; margin: 0 auto;
+  padding: 24px max(16px, env(safe-area-inset-left, 0px)) 40px max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 24px;
+}
+.slide {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 28px 32px; box-shadow: 0 10px 28px rgba(20, 33, 61, 0.06);
+  display: flex; flex-direction: column; gap: 18px;
+  scroll-margin-top: 130px;
+}
+.slide-dark {
+  background:
+    radial-gradient(960px 420px at 90% -10%, rgba(232, 163, 61, 0.16), transparent 60%),
+    radial-gradient(760px 380px at 5% 100%, rgba(46, 62, 96, 0.55), transparent 60%),
+    var(--ink);
+  color: var(--on-ink); border-color: #2E3E60;
+}
+.slide-sky { background: var(--sky); border-color: #C9D3E0; }
+.slide-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px;
+}
+.slide-dark .slide-head { border-bottom-color: #2E3E60; }
+.slide-num {
+  font-family: var(--display); font-weight: 600; font-size: 0.85rem;
+  color: var(--amber-ink); white-space: nowrap;
+}
+.slide-dark .slide-num { color: var(--amber); }
+.slide h1 { font-size: clamp(1.8rem, 3.1vw, 2.55rem); line-height: 1.12; }
+.slide h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.18; }
+.slide h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--ink); }
+.slide-dark h3 { color: var(--on-ink); }
+
+.s-cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.s-cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.s-cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.s-hero { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 22px; align-items: center; }
+
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 15px 17px; display: flex; flex-direction: column; gap: 6px;
+}
+.slide-sky .card { background: var(--card); border-color: #C9D3E0; }
+.slide-dark .card { background: var(--ink-2); border-color: #2E3E60; }
+.card.accent { border-top: 3px solid var(--amber); }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.kpi {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid #2E3E60;
+  border-radius: 12px; padding: 12px 14px;
+}
+.kpi strong { display: block; font-family: var(--display); font-size: 1.1rem; color: var(--amber); }
+.kpi span { font-size: 0.86rem; color: var(--on-ink-muted); }
+
+.pill {
+  display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600;
+}
+.pill-ready { background: #DDEBDD; color: #24522A; }
+.pill-dev { background: #F3E3C7; color: #6E4209; }
+.pill-plan { background: var(--sky); color: #2B3F63; }
+.pill-amber { background: var(--amber); color: var(--ink); }
+
+.s-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 0.93rem; }
+.s-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+.s-table th, .s-table td { padding: 8px 11px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.s-table th { background: var(--sky); font-weight: 600; color: var(--ink); }
+.s-table td:first-child { font-weight: 600; }
+
+.tg-box {
+  background: var(--ink-2); border: 1px solid #2E3E60; border-radius: 18px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; color: var(--on-ink);
+}
+.tg-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 8px; border-bottom: 1px solid #2E3E60; font-size: 0.88rem; color: var(--on-ink-muted);
+}
+.tg-head strong { color: var(--on-ink); }
+.tg-q {
+  align-self: flex-end; max-width: 88%; background: var(--amber); color: var(--ink);
+  font-weight: 600; padding: 9px 13px; border-radius: 14px 14px 4px 14px; font-size: 0.92rem;
+}
+.tg-a {
+  align-self: flex-start; max-width: 94%; background: var(--paper); color: var(--ink);
+  padding: 11px 14px; border-radius: 14px 14px 14px 4px; font-size: 0.89rem; line-height: 1.42;
+}
+.tg-a b { color: var(--ink); }
+.tg-tag { color: var(--amber-ink); font-weight: 600; }
+
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--amber);
+  font-family: var(--display); font-weight: 600; font-size: 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px;
+}
+
+.slide-foot {
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.slide-dark .slide-foot { border-top-color: #2E3E60; color: var(--on-ink-muted); }
+
+@media (max-width: 860px) {
+  .s-hero, .s-cols-2, .s-cols-3, .s-cols-4, .kpi-row { grid-template-columns: 1fr; }
+  .slide { padding: 20px 18px; }
+  .pres-bar { top: 0; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 9mm; }
+  body { background: #fff !important; font-size: 9.5pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pres-bar { display: none !important; }
+  .deck { max-width: none; padding: 0; gap: 0; display: block; }
+  .slide {
+    border-radius: 12px; padding: 14px 18px; gap: 10px;
+    box-shadow: none; min-height: 186mm; max-height: 189mm;
+    break-inside: avoid; page-break-inside: avoid;
+    break-after: page; page-break-after: always;
+    margin-bottom: 0;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .slide-dark {
+    background: #14213D !important; color: #F6F5F0 !important; border-color: #14213D !important;
+  }
+  .slide-dark .muted { color: #C9D3E3 !important; }
+  .slide-dark .eyebrow { color: #E8A33D !important; }
+  .slide-dark h3 { color: #F6F5F0 !important; }
+  .slide-sky { background: #E9EEF5 !important; }
+  .slide h1 { font-size: 21pt; }
+  .slide h2 { font-size: 14.5pt; }
+  .slide h3 { font-size: 10.5pt; margin-bottom: 3px; }
+  .card { padding: 9px 11px; gap: 4px; }
+  .s-list { font-size: 8.8pt; gap: 3px; }
+  .s-table { font-size: 8.4pt; }
+  .s-table th, .s-table td { padding: 5px 8px; }
+  .tg-box { padding: 11px 13px; gap: 7px; }
+  .tg-q, .tg-a { font-size: 8.6pt; padding: 8px 10px; }
+  .slide-foot { font-size: 8pt; padding-top: 5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D2C4D"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#E8A33D"/><rect x="14" y="12" width="4" height="13" rx="1" fill="#E8A33D"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#F6F5F0"/></svg>
+      ИИ-аналитик для 1С
+    </a>
+    <nav class="tabs" aria-label="Разделы сайта">
+      <a href="/" data-tab="analyst">ИИ-аналитик</a>
+      <a href="/ii-v-1s-dlya-buhgaltera/" data-tab="accountant">Бухгалтерским компаниям</a>
+      <a href="/modules/" data-tab="modules">Модули 1С</a>
+      <a href="/uslugi-pod-zakaz/" data-tab="services">Услуги под заказ</a>
+      <a href="/investors/" data-tab="investors" class="tab-aside">Инвесторам</a>
+    </nav>
+    <div class="top-actions">
+      <a class="icon-link" href="https://t.me/ii_analitik_1c" target="_blank" rel="noopener" title="Telegram-канал проекта">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11 20l3-4.5 5 3.5z"/><path d="m9 13.5 9-7"/></svg>
+        <span>Канал в Telegram</span>
+      </a>
+      <a class="btn btn-ghost" href="https://cabinet.ii-analitik.site/" target="_blank" rel="noopener">Личный кабинет</a>
+      <a class="btn btn-amber" href="/zayavka/">Оставить заявку</a>
+    </div>
+  </div>
+</header>
+
+<div class="pres-bar no-print">
+  <div class="wrap">
+    <nav class="pres-nav" aria-label="Навигация по слайдам">
+      <a href="#slide-1">1. Старт</a>
+      <a href="#slide-2">2. Задача</a>
+      <a href="#slide-3">3. Возможности</a>
+      <a href="#slide-4">4. Пример и роли</a>
+      <a href="#slide-5">5. Безопасность</a>
+      <a href="#slide-6">6. Кабинет</a>
+      <a href="#slide-7">7. Подключение</a>
+      <a href="#slide-8">8. Контакты</a>
+    </nav>
+    <div class="pres-actions">
+      <a class="btn btn-amber" href="/ii-analitik-presentation.pdf" download>Скачать PDF</a>
+      <button type="button" class="btn btn-ink" id="print-deck">Распечатать / PDF</button>
+      <a class="btn btn-ink" href="/kratko/">Коротко (1 стр.)</a>
+    </div>
+  </div>
+</div>
+
+<main class="deck">
+
+  <!-- СЛАЙД 1 -->
+  <section class="slide slide-dark" id="slide-1">
+    <div class="slide-head">
+      <span class="eyebrow">Презентация продукта · 1С:Бухгалтерия для Беларуси 2.1</span>
+      <span class="slide-num">Слайд 1 / 8</span>
+    </div>
+    <div class="s-hero">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <span class="pill pill-amber">Готово, ждёт пилотной проверки</span>
+        <h1>ИИ-аналитик для 1С</h1>
+        <p class="lead" style="color:var(--on-ink-muted);">Управленческие цифры, финансовый разбор, акт сверки и отчёт по марже — прямо в Telegram-боте вашей компании.</p>
+        <div class="kpi-row">
+          <div class="kpi">
+            <strong>Считает 1С</strong>
+            <span>Не нейросеть — точные регистры и обороты 1С</span>
+          </div>
+          <div class="kpi">
+            <strong>Сервер в РБ</strong>
+            <span>Обезличивание и обратная подстановка в Беларуси</span>
+          </div>
+          <div class="kpi">
+            <strong>Только чтение</strong>
+            <span>Права проверяет 1С, типовая база не снимается с поддержки</span>
+          </div>
+        </div>
+      </div>
+      <div class="tg-box">
+        <div class="tg-head"><span><strong>Бот компании</strong> · режим «Анализ»</span><span>Telegram</span></div>
+        <div class="tg-q">Почему прибыль есть, а денег на счёте меньше, чем месяц назад?</div>
+        <div class="tg-a">
+          <b>Цифры:</b> чистая прибыль выросла, но остаток денег на счетах снизился.<br>
+          <b>Почему:</b> выросла дебиторская задолженность покупателей (в т. ч. свыше 30 дней) и увеличились складские остатки.<br>
+          <b>Моё мнение (решение за вами):</b> ускорить оплату по просроченным отгрузкам до новых поставок.
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>ii-analitik.site · presentation</span>
+      <span>1С:Бухгалтерия для Беларуси, ред. 2.1</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 2 -->
+  <section class="slide" id="slide-2">
+    <div class="slide-head">
+      <span class="eyebrow">Зачем это бизнесу</span>
+      <span class="slide-num">Слайд 2 / 8</span>
+    </div>
+    <h2>От вопроса руководителя к точному ответу за секунды</h2>
+    <div class="s-cols-2">
+      <div class="card">
+        <span class="pill pill-dev">Как обычно без бота</span>
+        <h3>Данные есть в 1С, но решения запаздывают</h3>
+        <ul class="s-list">
+          <li>Руководитель не заходит в бухгалтерскую 1С сам — просит главбуха сформировать ОСВ или выписки и ждёт ответа.</li>
+          <li>Типовые отчёты 1С созданы для бухгалтерского учёта: в них много строк и счетов, но нет управленческого вывода «почему так».</li>
+          <li>Просроченные долги, кассовый разрыв и непроведённые документы замечаются уже после того, как проблема случилась.</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="pill pill-ready">С ИИ-аналитиком</span>
+        <h3>Один бот фирмы в Telegram — для каждого по его правам</h3>
+        <ul class="s-list">
+          <li>Сотрудник пишет вопрос обычными словами (или выбирает быстрый режим «Экспресс» без ИИ-модели).</li>
+          <li>ИИ не пишет SQL или запросы к 1С: он выбирает готовый проверенный метод расширения 1С, а все цифры считает сама 1С.</li>
+          <li>Ответ строится по единой логике: <strong>Цифры → Что значат → Почему изменились → Моё мнение (решение за вами)</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="background:var(--sky);border-color:#C9D3E0;">
+      <p style="font-size:0.94rem;"><strong>Два режима работы:</strong> <b>«Экспресс»</b> — мгновенные цифры из 1С без обращения к языковой модели; <b>«Анализ»</b> — разбор причин и сравнение периодов с ИИ. Кнопка «Подробнее» раскрывает детализацию.</p>
+    </div>
+    <div class="slide-foot">
+      <span>ИИ-аналитик для 1С</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 3 -->
+  <section class="slide slide-sky" id="slide-3">
+    <div class="slide-head">
+      <span class="eyebrow">Функционал (сделано, ждёт пилотной проверки)</span>
+      <span class="slide-num">Слайд 3 / 8</span>
+    </div>
+    <h2>Что умеет ИИ-аналитик прямо сейчас</h2>
+    <div class="s-cols-2">
+      <div class="card accent">
+        <span class="pill pill-ready">Справки по 1С</span>
+        <h3>Деньги, долги, прибыль и состояние учёта</h3>
+        <ul class="s-list">
+          <li>Касса и каждый расчётный счёт, дата последней выписки, движение денег (ДДС).</li>
+          <li>Прибыль и убытки по месяцам: выручка, себестоимость, расходы, результат, статус закрытия месяца.</li>
+          <li>Долги покупателей, поставщиков, авансы, налоги, ФСЗН, зарплата, кредиты; давние долги старше 30 дней.</li>
+          <li>Контрагент и продажи, наценка и убыточные позиции, склад, ОС и амортизация, НДС, производство, состояние учёта.</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="pill pill-ready">9 видов анализа</span>
+        <h3>Финансовый разбор с причинами</h3>
+        <ul class="s-list">
+          <li>Финансовое состояние, ликвидность и риск банкротства (постановление № 16/46).</li>
+          <li>Факторы изменения прибыли, рентабельность и оборачиваемость, «где деньги при прибыли».</li>
+          <li>Оценка «хватит ли денег на зарплату и налоги» (по остатку, платежам и средним поступлениям за 3 месяца).</li>
+          <li>Точка безубыточности, зависимость от крупных клиентов и поставщиков, сравнение с прошлым периодом в любом вопросе.</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="pill pill-ready">Отчёты файлом (Excel / PDF)</span>
+        <h3>Акт сверки и анализ маржи по покупателям</h3>
+        <ul class="s-list">
+          <li><strong>Акт сверки:</strong> типовая форма 1С за любой период; после подтверждения в боте уходит контрагенту на email из карточки 1С штатной почтой организации (документов в 1С не создаёт).</li>
+          <li><strong>Анализ маржи по покупателям:</strong> готовый файл Excel или PDF с маржой по каждому покупателю и поиском залежалых запасов.</li>
+          <li><em>Важно:</em> файлом приходят только эти два отчёта, остальное — текстом.</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="pill pill-ready">Сводка, сигналы и мультифирма</span>
+        <h3>Бот пишет первым и работает с группой компаний</h3>
+        <ul class="s-list">
+          <li><strong>Утренняя сводка:</strong> каждое утро руководителю и главбуху — деньги, месяц, долги, давние долги, на что обратить внимание.</li>
+          <li><strong>Сигналы по подписке:</strong> закрытие месяца, свежие выписки, непроведённые документы, минусы; незакрытый квартал и расхождения — сразу руководителю.</li>
+          <li><strong>Несколько фирм в одном боте:</strong> переключение командой <code>/firm</code> (удобно для холдингов и аутсорсинга).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Каждый раздел сверен с оборотно-сальдовой ведомостью 1С</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 4 -->
+  <section class="slide" id="slide-4">
+    <div class="slide-head">
+      <span class="eyebrow">Работа в Telegram и разграничение доступа</span>
+      <span class="slide-num">Слайд 4 / 8</span>
+    </div>
+    <h2>Живой сценарий диалога и матрица ролей</h2>
+    <div class="s-cols-2">
+      <div class="tg-box">
+        <div class="tg-head"><span><strong>Утренний запрос руководителя</strong></span><span>/firm · Аналитик</span></div>
+        <div class="tg-q">Хватит ли денег на зарплату и налоги в этом месяце?</div>
+        <div class="tg-a">
+          <b>Оценка платёжеспособности:</b><br>
+          • Остаток на счетах и в кассе: посчитан по данным 1С на дату последней выписки.<br>
+          • Обязательные платежи к горизонту (налоги, ФСЗН, зарплата, поставщики) сопоставлены со средними поступлениями за 3 месяца.<br>
+          • <span class="tg-tag">Важно:</span> это расчётная оценка по учёту 1С, а не платёжный календарь (его в 1С:Бухгалтерии нет).
+        </div>
+        <div class="tg-q">Сформируй акт сверки по покупателю и отправь в PDF</div>
+        <div class="tg-a">Акт сверки в PDF сформирован по типовой форме 1С. Нажмите «Отправить на e-mail из карточки контрагента» для подтверждения.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <table class="s-table">
+          <thead>
+            <tr><th>Роль в боте</th><th>Кто назначает</th><th>Что доступно</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Руководитель</td><td>При подключении</td><td>Всё, включая утреннюю сводку, 9 видов анализа и зарплату по сотрудникам</td></tr>
+            <tr><td>Главбух</td><td>Руководитель</td><td>Полные отчёты, анализ, утренняя сводка и зарплата по работникам</td></tr>
+            <tr><td>Бухгалтер</td><td>Руководитель</td><td>Рабочие справки и сверка в пределах прав 1С, без зарплаты по людям</td></tr>
+            <tr><td>Менеджер</td><td>Руководитель</td><td>Долги и продажи по контрагентам, без финрезультата и зарплаты</td></tr>
+          </tbody>
+        </table>
+        <div class="card">
+          <h3>Индивидуальный контроль доступа</h3>
+          <p style="font-size:0.9rem;">Новый сотрудник нажимает <code>/start</code>, руководитель одобряет заявку и назначает роль. В 1С права проверяются дополнительно сервисным пользователем (без деталей зарплаты для обычных ролей).</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Поддерживаются Telegram-боты; несколько организаций в одном боте через /firm</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 5 -->
+  <section class="slide slide-dark" id="slide-5">
+    <div class="slide-head">
+      <span class="eyebrow">Безопасность, архитектура и обезличивание</span>
+      <span class="slide-num">Слайд 5 / 8</span>
+    </div>
+    <h2>Модель не видит названий и УНП, а бот не меняет учёт</h2>
+    <div class="s-cols-2">
+      <div class="card">
+        <span class="pill pill-amber">1. Только чтение 1С</span>
+        <h3>Никаких изменений в базе и документах</h3>
+        <p style="font-size:0.92rem;color:var(--on-ink-muted);">Аналитик работает через отдельного сервисного пользователя 1С с правами только на просмотр. ИИ не имеет прямого доступа к БД и не пишет произвольные запросы — выбирает готовый метод расширения. Типовая конфигурация остаётся на поддержке.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">2. Обезличивание (в базовой версии)</span>
+        <h3>Токены вместо названий справочников</h3>
+        <p style="font-size:0.92rem;color:var(--on-ink-muted);">Названия контрагентов, физлиц, сотрудников, организаций, товаров, складов, договоров, ОС, банковских счетов и документов заменяются токенами (<code>К-…</code>, <code>Т-…</code>, <code>СОТР-…</code>). <strong>УНП скрывается всегда.</strong> Суммы и даты передаются как есть для расчёта анализа.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">3. Размещение серверов</span>
+        <h3>Сервер бота в РБ, модель в РФ</h3>
+        <p style="font-size:0.92rem;color:var(--on-ink-muted);">Сервер бота, связка с 1С и обратная подстановка настоящих названий находятся на сервере в <strong>Республике Беларусь</strong>; сам сервер персональных данных не хранит. Языковая модель работает у поставщика в <strong>Российской Федерации</strong> и видит только токены и обезличенные цифры.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">4. Честная оговорка</span>
+        <h3>О чём важно помнить при вопросах</h3>
+        <p style="font-size:0.92rem;color:var(--on-ink-muted);">Если в самом вопросе или документе указано имя, которого нет в справочниках 1С (или оно написано иначе), либо введены телефон, адрес или e-mail, эти строки могут уйти в модель без замены. Поэтому не следует писать личные контакты и произвольные ФИО в тексте вопроса.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Обезличивание включено по умолчанию и не является отдельной платной опцией</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 6 -->
+  <section class="slide" id="slide-6">
+    <div class="slide-head">
+      <span class="eyebrow">Контроль и адаптация под учёт</span>
+      <span class="slide-num">Слайд 6 / 8</span>
+    </div>
+    <h2>Личный кабинет клиента и настройка под вашу компанию</h2>
+    <div class="s-cols-2">
+      <div class="card accent">
+        <span class="pill pill-ready">cabinet.ii-analitik.site</span>
+        <h3>Прозрачный личный кабинет компании</h3>
+        <ul class="s-list">
+          <li><strong>Статус подключения фирмы</strong> и установленная версия расширения 1С.</li>
+          <li><strong>Остаток лимитов запросов за месяц в штуках</strong> — отдельно для режимов «Экспресс» и «Анализ» (общий счётчик на компанию, период — календарный месяц по Минску).</li>
+          <li><strong>Уведомления об обновлениях:</strong> при выходе новой версии расширения бот напоминает о ней при обращении и в утренней сводке; клиент сам выбирает момент обновления (пароли модулей сохраняются).</li>
+          <li><em>В разработке в ЛК:</em> скачивание актуального файла расширения и инструкций, смена и восстановление пароля через Telegram.</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="pill pill-ready">Настройка при подключении</span>
+        <h3>Логика и терминология вашего бизнеса</h3>
+        <ul class="s-list">
+          <li>При подключении фиксируются особенности учёта: учётная политика, отношение к кредитам и займам (например, возобновляемая кредитная линия), ключевые показатели и привычные названия разделов.</li>
+          <li>Эти правила помогают боту точно формулировать разбор и выводы, <strong>не меняя расчёты и не затрагивая данные в 1С</strong>.</li>
+          <li>Если в базе есть нетиповые счета, субконто или справочники, соответствия настраиваются отдельно в настройках расширения.</li>
+          <li>В правила формулировок не добавляются имена людей, названия контрагентов, УНП и суммы долгов — всё задаётся общими словами.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Личный кабинет: cabinet.ii-analitik.site</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 7 -->
+  <section class="slide slide-sky" id="slide-7">
+    <div class="slide-head">
+      <span class="eyebrow">Внедрение и развитие линейки продуктов</span>
+      <span class="slide-num">Слайд 7 / 8</span>
+    </div>
+    <h2>Подключение за 4 шага и карта развития модулей</h2>
+    <div class="s-cols-4">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3>Проверка базы</h3>
+        <p style="font-size:0.88rem;">До договора запускаем обработку «Проверка совместимости»: редакция 1С, платформа, нетиповые счета (данные не меняет).</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3>Расширение 1С</h3>
+        <p style="font-size:0.88rem;">Ставим небольшое расширение только на чтение; типовая конфигурация с поддержки не снимается.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3>Доступ и бот</h3>
+        <p style="font-size:0.88rem;">Настраиваем сервисного пользователя 1С, публикацию веб-сервиса, защищённый туннель и бота фирмы.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">4</span>
+        <h3>Сверка с ОСВ</h3>
+        <p style="font-size:0.88rem;">Обязательно сверяем каждый раздел ответов бота с оборотно-сальдовой ведомостью вашей 1С до запуска.</p>
+      </div>
+    </div>
+    <table class="s-table">
+      <thead>
+        <tr><th>Направление</th><th>Описание</th><th>Стадия</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ИИ-аналитик (БП 2.1 РБ)</td><td>Ответы в Telegram, 9 видов анализа, акт сверки и маржа файлом, сводка, ЛК</td><td><span class="pill pill-ready">Ждёт пилота</span></td></tr>
+        <tr><td>«МояБухгалтерия» / БП РФ</td><td>Отдельные конфигурации и адаптация под их план счетов</td><td><span class="pill pill-dev">В разработке</span></td></tr>
+        <tr><td>Модуль распознавания документов</td><td>ТТН, ТН, акты из фото/PDF в Telegram → сверка по УНП и создание документа в 1С</td><td><span class="pill pill-dev">В разработке</span></td></tr>
+        <tr><td>Модуль «Банк»</td><td>Отдельный модуль загрузки банковской выписки и разноски платежей по документам</td><td><span class="pill pill-dev">В разработке</span></td></tr>
+        <tr><td>Голосовой ввод; 1С:УТ и 1С:УНФ</td><td>Голосовые вопросы боту и поддержка торговых/управленческих конфигураций</td><td><span class="pill pill-plan">В планах</span></td></tr>
+        <tr><td>Размещение в контуре клиента</td><td>Развёртывание на сервере или в облаке заказчика (условия обсуждаются)</td><td><span class="pill pill-plan">По запросу</span></td></tr>
+      </tbody>
+    </table>
+    <div class="slide-foot">
+      <span>Редакция 1.6 и самописные базы — готовы обсудить адаптацию после осмотра</span>
+      <span>ii-analitik.site</span>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 8 -->
+  <section class="slide slide-dark" id="slide-8">
+    <div class="slide-head">
+      <span class="eyebrow">Следующий шаг</span>
+      <span class="slide-num">Слайд 8 / 8</span>
+    </div>
+    <div class="s-cols-2" style="align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h2>Готовы показать на живой 1С и обсудить пилот</h2>
+        <p style="color:var(--on-ink-muted);font-size:0.98rem;">Оставьте заявку на странице <strong>ii-analitik.site/zayavka/</strong> — можно выбрать удобное время для короткого демо-показа, проверить совместимость вашей базы 1С и обсудить условия подключения.</p>
+        <p style="color:var(--on-ink-muted);font-size:0.92rem;">Также предлагаем партнёрскую модель для франчайзи 1С и бухгалтерских компаний (подробнее — <strong>ii-analitik.site/partners/</strong>) и индивидуальную разработку ИИ-ботов под задачи бизнеса.</p>
+        <div class="actions no-print" style="margin-top:4px;">
+          <a class="btn btn-amber" href="/zayavka/">Оставить заявку / записаться на демо</a>
+          <a class="btn btn-ghost" href="/ii-analitik-presentation.pdf" download>Скачать презентацию (PDF)</a>
+        </div>
+      </div>
+      <div class="card" style="gap:10px;">
+        <span class="pill pill-amber">Контакты и ссылки</span>
+        <p><strong>Сайт:</strong> <a href="https://ii-analitik.site/" style="color:var(--amber);">https://ii-analitik.site/</a></p>
+        <p><strong>Личный кабинет:</strong> <a href="https://cabinet.ii-analitik.site/" style="color:var(--amber);">https://cabinet.ii-analitik.site/</a></p>
+        <p><strong>E-mail:</strong> <a href="mailto:info@ii-analitik.site" style="color:var(--on-ink);">info@ii-analitik.site</a></p>
+        <p><strong>Телефон:</strong> <a href="tel:+375295080210" style="color:var(--on-ink);">+375 29 508 02 10</a></p>
+        <p><strong>Канал в Telegram:</strong> <a href="https://t.me/ii_analitik_1c" style="color:var(--amber);">@ii_analitik_1c</a></p>
+        <p style="font-size:0.86rem;color:var(--on-ink-muted);padding-top:6px;border-top:1px solid #2E3E60;">ИП Виноградова Алёна Ивановна, УНП 291755674 · Реквизиты и политика обработки данных: <a href="/privacy/" style="color:var(--on-ink-muted);">ii-analitik.site/privacy/</a></p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>© 2026 ИИ-аналитик для 1С</span>
+      <span>https://ii-analitik.site/presentation/</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="no-print">
+  <div class="wrap">
+    <p>© 2026 ИИ-аналитик для 1С</p>
+    <p><a href="/">ИИ-аналитик</a> · <a href="/modules/">Модули 1С</a> · <a href="/uslugi-pod-zakaz/">Услуги под заказ</a> · <a href="/investors/">Инвесторам</a> · <a href="/partners/">Партнёрам</a> · <a href="/beta/">Бета-программа</a> · <a href="/kratko/">Коротко о проекте</a> · <a href="/presentation/">Презентация</a> · <a href="https://cabinet.ii-analitik.site/" target="_blank" rel="noopener">Личный кабинет</a> · <a href="https://t.me/ii_analitik_1c" target="_blank" rel="noopener">Канал в Telegram</a> · <a href="/privacy/">Политика обработки данных</a> · <a href="/cookies.html">Политика cookies</a> · <a href="#" data-cookie-settings>Настройка cookies</a></p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script>(function(){var b=document.getElementById("print-deck");if(b){b.addEventListener("click",function(){window.print();});}})();</script>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>
